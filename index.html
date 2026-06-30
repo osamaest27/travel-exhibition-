@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LTM LIBYA EXPO 2026 | Shaping Tomorrow's Travel</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#005A9C', /* Mediterranean Blue */
+                        secondary: '#0096D6', /* Light Blue */
+                        accent: '#D4AF37', /* Desert Gold */
+                        dark: '#1F2937',
+                        light: '#F8F9FA'
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to right bottom, rgba(0, 90, 156, 0.9), rgba(0, 150, 214, 0.8)), url('https://images.unsplash.com/photo-1533405786638-b7c1ab08ce4e?q=80&w=2070&auto=format&fit=crop')",
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="antialiased font-sans bg-light text-dark">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <img src="gg/WhatsApp%20Image%202026-04-20%20at%2011.47.30%20AM.jpeg" alt="LTM Expo Logo" class="h-12 w-auto object-contain rounded-lg shadow-sm">
+                    <span class="text-primary font-bold text-2xl tracking-tighter hidden sm:block">LTM EXPO <span class="text-accent">2026</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#about" class="text-gray-700 hover:text-primary font-medium transition">About</a>
+                    <a href="#participants" class="text-gray-700 hover:text-primary font-medium transition">Participants</a>
+                    <a href="#gallery" class="text-gray-700 hover:text-primary font-medium transition">Gallery</a>
+                    <a href="#sponsorship" class="text-gray-700 hover:text-primary font-medium transition">Sponsorship</a>
+                    <a href="#exhibitor" class="text-gray-700 hover:text-primary font-medium transition">Exhibitors</a>
+                    <a href="#services" class="text-gray-700 hover:text-primary font-medium transition">Services</a>
+                    <a href="#contact" class="bg-primary text-white px-6 py-2 rounded-full font-semibold hover:bg-secondary transition shadow-md hover:shadow-lg transform hover:-translate-y-0.5">Register Now</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-primary focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">About</a>
+                <a href="#participants" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">Participants</a>
+                <a href="#gallery" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">Gallery</a>
+                <a href="#sponsorship" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">Sponsorship</a>
+                <a href="#exhibitor" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">Exhibitors</a>
+                <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">Services</a>
+                <a href="#contact" class="block px-3 py-2 mt-4 text-center rounded-md font-bold text-white bg-primary hover:bg-secondary">Register Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-hero-pattern bg-cover bg-center bg-no-repeat min-h-screen flex items-center justify-center pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 drop-shadow-lg reveal">
+                Shaping Tomorrow's <br>
+                <span class="text-accent">Travel</span>
+            </h1>
+            <p class="text-xl md:text-3xl text-white font-light mb-12 tracking-wide reveal" style="transition-delay: 0.2s;">
+                Locally Rooted. <br class="md:hidden"> Globally Connected.
+            </p>
+            
+            <!-- Countdown Timer -->
+            <div id="countdown-timer" class="glass rounded-2xl p-6 md:p-8 inline-block mb-12 reveal" style="transition-delay: 0.4s;">
+                <h3 class="text-white text-sm uppercase tracking-widest mb-4 font-semibold opacity-90">Time Until Expo</h3>
+                <div class="flex gap-4 md:gap-8 justify-center text-white">
+                    <div class="flex flex-col items-center">
+                        <span id="days" class="text-4xl md:text-6xl font-bold font-mono">00</span>
+                        <span class="text-xs md:text-sm uppercase tracking-wide mt-2 opacity-80">Days</span>
+                    </div>
+                    <span class="text-3xl md:text-5xl font-light mt-1 md:mt-2 opacity-50">:</span>
+                    <div class="flex flex-col items-center">
+                        <span id="hours" class="text-4xl md:text-6xl font-bold font-mono">00</span>
+                        <span class="text-xs md:text-sm uppercase tracking-wide mt-2 opacity-80">Hours</span>
+                    </div>
+                    <span class="text-3xl md:text-5xl font-light mt-1 md:mt-2 opacity-50">:</span>
+                    <div class="flex flex-col items-center">
+                        <span id="mins" class="text-4xl md:text-6xl font-bold font-mono">00</span>
+                        <span class="text-xs md:text-sm uppercase tracking-wide mt-2 opacity-80">Mins</span>
+                    </div>
+                    <span class="text-3xl md:text-5xl font-light mt-1 md:mt-2 opacity-50">:</span>
+                    <div class="flex flex-col items-center">
+                        <span id="secs" class="text-4xl md:text-6xl font-bold font-mono">00</span>
+                        <span class="text-xs md:text-sm uppercase tracking-wide mt-2 opacity-80">Secs</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal" style="transition-delay: 0.6s;">
+                <a href="#contact" class="inline-block bg-accent text-white font-bold text-lg px-10 py-4 rounded-full shadow-lg hover:bg-yellow-500 hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300">
+                    Secure Your Stand
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#stats" class="text-white/70 hover:text-white">
+                <i class="fa-solid fa-chevron-down text-3xl"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Statistics Section -->
+    <section id="stats" class="py-20 bg-white relative z-20 -mt-10 rounded-t-3xl shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-gray-100">
+                <div class="reveal p-4">
+                    <div class="text-4xl md:text-5xl font-bold text-primary mb-2">
+                        <span class="counter-value" data-target="10000">0</span>+
+                    </div>
+                    <div class="text-gray-500 font-medium uppercase tracking-wide text-sm">Visitors</div>
+                </div>
+                <div class="reveal p-4" style="transition-delay: 0.1s;">
+                    <div class="text-4xl md:text-5xl font-bold text-secondary mb-2">
+                        <span class="counter-value" data-target="140">0</span>+
+                    </div>
+                    <div class="text-gray-500 font-medium uppercase tracking-wide text-sm">Exhibitors</div>
+                </div>
+                <div class="reveal p-4" style="transition-delay: 0.2s;">
+                    <div class="text-4xl md:text-5xl font-bold text-accent mb-2">
+                        <span class="counter-value" data-target="9">0</span>
+                    </div>
+                    <div class="text-gray-500 font-medium uppercase tracking-wide text-sm">Countries</div>
+                </div>
+                <div class="reveal p-4" style="transition-delay: 0.3s;">
+                    <div class="text-4xl md:text-5xl font-bold text-primary mb-2">
+                        <span class="counter-value" data-target="6000">0</span>+
+                    </div>
+                    <div class="text-gray-500 font-medium uppercase tracking-wide text-sm">Travel Experts</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 reveal">
+                    <h2 class="text-4xl font-bold text-dark mb-6">Discover the Best Opportunities in Libya</h2>
+                    <div class="w-20 h-1 bg-accent mb-8"></div>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        The Libya Travel and Tourism Expo is considered one of the premium opportunities for participants to present tourism products and services in the region. 
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        Attracting tourists and investors, we promote the exchange of expertise and knowledge globally. The Expo provides an ideal platform to conclude business deals, update relationships, and market your products to the public.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 mt-10">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col sm:flex-row items-start sm:items-center gap-4 hover:shadow-md transition">
+                            <i class="fa-solid fa-building-user text-3xl text-secondary"></i>
+                            <div>
+                                <h4 class="font-bold text-xs text-gray-400 uppercase tracking-wider mb-1">Supervised By</h4>
+                                <p class="font-semibold text-dark leading-tight text-sm sm:text-base">General Board of Fairs</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col sm:flex-row items-start sm:items-center gap-4 hover:shadow-md transition">
+                            <i class="fa-solid fa-monument text-3xl text-accent"></i>
+                            <div>
+                                <h4 class="font-bold text-xs text-gray-400 uppercase tracking-wider mb-1">Supported By</h4>
+                                <p class="font-semibold text-dark leading-tight text-sm sm:text-base">Ministry of Tourism</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 relative reveal" style="transition-delay: 0.2s;">
+                    <div class="absolute inset-0 bg-primary/20 transform translate-x-4 translate-y-4 rounded-2xl"></div>
+                    <div class="relative z-10 w-full h-[500px] rounded-2xl shadow-2xl overflow-hidden border-4 border-white">
+                        <img src="gg/WhatsApp%20Image%202026-04-20%20at%2011.47.30%20AM.jpeg" alt="LTM Expo Logo" class="w-full h-full object-cover transform hover:scale-105 transition duration-700">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Participants Logos Section -->
+    <section id="participants" class="py-16 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 text-center reveal">
+            <h2 class="text-3xl font-bold text-dark mb-4">Our Global Participants</h2>
+            <div class="w-20 h-1 bg-accent mx-auto mb-6"></div>
+            <p class="text-gray-600">Join the elite network of travel and tourism professionals participating in 2026.</p>
+        </div>
+        
+        <div class="slider">
+            <div class="slide-track">
+                <!-- Logos Row (Double for infinite loop) -->
+                <div class="slide"><img src="gg/logos/1.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/2.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/3.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/4.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/5.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/6.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/7.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/8.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/9.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/10.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/11.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/12.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/13.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/14.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/15.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/16.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/17.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/18.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/19.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/20.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/21.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/22.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/23.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/24.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/25.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/26.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/27.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/28.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/29.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/30.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/31.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/32.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/33.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/34.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/35.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/36.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/37.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/38.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/39.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/40.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/41.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/42.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/43.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/44.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/45.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/46.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/47.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/48.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/49.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/50.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/51.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/52.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/53.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/54.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/55.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/56.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/57.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/58_1.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/59.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/60.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/61.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/62.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/63.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/64.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/65.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/66.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/67.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/68.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/69.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/70.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/71.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/72.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/73.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/74.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/75.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/76.svg" alt="Participant Logo"></div>
+                
+                <!-- Repeat for loop -->
+                <div class="slide"><img src="gg/logos/1.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/2.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/3.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/4.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/5.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/6.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/7.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/8.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/9.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/10.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/11.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/12.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/13.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/14.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/15.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/16.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/17.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/18.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/19.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/20.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/21.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/22.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/23.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/24.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/25.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/26.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/27.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/28.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/29.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/30.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/31.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/32.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/33.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/34.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/35.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/36.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/37.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/38.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/39.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/40.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/41.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/42.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/43.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/44.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/45.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/46.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/47.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/48.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/49.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/50.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/51.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/52.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/53.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/54.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/55.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/56.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/57.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/58_1.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/59.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/60.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/61.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/62.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/63.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/64.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/65.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/66.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/67.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/68.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/69.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/70.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/71.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/72.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/73.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/74.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/75.svg" alt="Participant Logo"></div>
+                <div class="slide"><img src="gg/logos/76.svg" alt="Participant Logo"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="gallery" class="py-24 bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <h2 class="text-4xl font-bold text-dark mb-4">Expo Highlights</h2>
+                <div class="w-20 h-1 bg-accent mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600">A glimpse into the energy and opportunities waiting for you at the Libya Expo.</p>
+            </div>
+            
+            <!-- Gallery Tabs -->
+            <div class="flex justify-center mb-12 space-x-4 reveal" style="transition-delay: 0.1s;">
+                <button class="gallery-tab-btn px-8 py-3 rounded-full font-bold text-lg transition duration-300 bg-primary text-white shadow-lg" data-target="gallery-2025">2025</button>
+                <button class="gallery-tab-btn px-8 py-3 rounded-full font-bold text-lg transition duration-300 bg-gray-100 text-gray-600 hover:bg-gray-200" data-target="gallery-2024">2024</button>
+                <button class="gallery-tab-btn px-8 py-3 rounded-full font-bold text-lg transition duration-300 bg-gray-100 text-gray-600 hover:bg-gray-200" data-target="gallery-2023">2023</button>
+            </div>
+
+            <!-- 2025 Tab Content -->
+            <div id="gallery-2025" class="gallery-content block reveal" style="transition-delay: 0.2s;">
+                <div class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+                    <!-- 2025 Images -->
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                        <div class="absolute inset-0 bg-primary/20 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 z-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-white opacity-0 group-hover:opacity-100 transition duration-300 transform scale-50 group-hover:scale-100"></i>
+                        </div>
+                        <img src="gg/2025/WhatsApp Image 2026-04-20 at 1.25.56 PM.jpeg" alt="2025 Highlights" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                        <div class="absolute inset-0 bg-primary/20 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 z-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-white opacity-0 group-hover:opacity-100 transition duration-300 transform scale-50 group-hover:scale-100"></i>
+                        </div>
+                        <img src="gg/2025/WhatsApp Image 2026-04-20 at 1.25.57 PM.jpeg" alt="2025 Highlights" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                        <div class="absolute inset-0 bg-primary/20 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 z-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-white opacity-0 group-hover:opacity-100 transition duration-300 transform scale-50 group-hover:scale-100"></i>
+                        </div>
+                        <img src="gg/2025/WhatsApp Image 2026-04-20 at 1.25.58 PM (6).jpeg" alt="2025 Highlights" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                        <div class="absolute inset-0 bg-primary/20 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 z-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-white opacity-0 group-hover:opacity-100 transition duration-300 transform scale-50 group-hover:scale-100"></i>
+                        </div>
+                        <img src="gg/2025/WhatsApp Image 2026-04-20 at 1.25.58 PM.jpeg" alt="2025 Highlights" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                        <div class="absolute inset-0 bg-primary/20 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 z-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-white opacity-0 group-hover:opacity-100 transition duration-300 transform scale-50 group-hover:scale-100"></i>
+                        </div>
+                        <img src="gg/2025/WhatsApp Image 2026-04-20 at 1.25.59 PM (3).jpeg" alt="2025 Highlights" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                        <div class="absolute inset-0 bg-primary/20 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 z-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-white opacity-0 group-hover:opacity-100 transition duration-300 transform scale-50 group-hover:scale-100"></i>
+                        </div>
+                        <img src="gg/2025/WhatsApp Image 2026-04-20 at 1.25.59 PM.jpeg" alt="2025 Highlights" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                        <div class="absolute inset-0 bg-primary/20 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 z-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-white opacity-0 group-hover:opacity-100 transition duration-300 transform scale-50 group-hover:scale-100"></i>
+                        </div>
+                        <img src="gg/2025/WhatsApp Image 2026-04-20 at 1.25.57 PM (1).jpeg" alt="2025 Highlights" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                        <div class="absolute inset-0 bg-primary/20 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 z-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-white opacity-0 group-hover:opacity-100 transition duration-300 transform scale-50 group-hover:scale-100"></i>
+                        </div>
+                        <img src="gg/2025/WhatsApp Image 2026-04-20 at 1.25.58 PM (2).jpeg" alt="2025 Highlights" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                        <div class="absolute inset-0 bg-primary/20 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 z-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-white opacity-0 group-hover:opacity-100 transition duration-300 transform scale-50 group-hover:scale-100"></i>
+                        </div>
+                        <img src="gg/2025/WhatsApp Image 2026-04-20 at 1.25.58 PM (4).jpeg" alt="2025 Highlights" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2024 Tab Content -->
+            <div id="gallery-2024" class="gallery-content hidden">
+                <div class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+                    <!-- 2024 Images -->
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                        <div class="absolute inset-0 bg-primary/20 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 z-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-white opacity-0 group-hover:opacity-100 transition duration-300 transform scale-50 group-hover:scale-100"></i>
+                        </div>
+                        <img src="gg/2024/WhatsApp Image 2026-04-20 at 1.22.58 PM.jpeg" alt="2024 Highlights" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                        <div class="absolute inset-0 bg-primary/20 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 z-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-white opacity-0 group-hover:opacity-100 transition duration-300 transform scale-50 group-hover:scale-100"></i>
+                        </div>
+                        <img src="gg/2024/WhatsApp Image 2026-04-20 at 1.22.59 PM (1).jpeg" alt="2024 Highlights" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                        <div class="absolute inset-0 bg-primary/20 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 z-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-white opacity-0 group-hover:opacity-100 transition duration-300 transform scale-50 group-hover:scale-100"></i>
+                        </div>
+                        <img src="gg/2024/WhatsApp Image 2026-04-20 at 1.22.59 PM (4).jpeg" alt="2024 Highlights" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                        <div class="absolute inset-0 bg-primary/20 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 z-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-white opacity-0 group-hover:opacity-100 transition duration-300 transform scale-50 group-hover:scale-100"></i>
+                        </div>
+                        <img src="gg/2024/WhatsApp Image 2026-04-20 at 1.23.00 PM (1).jpeg" alt="2024 Highlights" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                        <div class="absolute inset-0 bg-primary/20 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 z-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-white opacity-0 group-hover:opacity-100 transition duration-300 transform scale-50 group-hover:scale-100"></i>
+                        </div>
+                        <img src="gg/2024/WhatsApp Image 2026-04-20 at 1.23.00 PM (2).jpeg" alt="2024 Highlights" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                        <div class="absolute inset-0 bg-primary/20 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 z-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-white opacity-0 group-hover:opacity-100 transition duration-300 transform scale-50 group-hover:scale-100"></i>
+                        </div>
+                        <img src="gg/2024/WhatsApp Image 2026-04-20 at 1.22.59 PM.jpeg" alt="2024 Highlights" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2023 Tab Content -->
+            <div id="gallery-2023" class="gallery-content hidden">
+                <div class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+                    <!-- 2023 Images -->
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                        <div class="absolute inset-0 bg-primary/20 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 z-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-white opacity-0 group-hover:opacity-100 transition duration-300 transform scale-50 group-hover:scale-100"></i>
+                        </div>
+                        <img src="gg/2023/WhatsApp Image 2026-04-20 at 1.22.35 PM (3).jpeg" alt="2023 Highlights" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                        <div class="absolute inset-0 bg-primary/20 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 z-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-white opacity-0 group-hover:opacity-100 transition duration-300 transform scale-50 group-hover:scale-100"></i>
+                        </div>
+                        <img src="gg/2023/WhatsApp Image 2026-04-20 at 1.22.36 PM (2).jpeg" alt="2023 Highlights" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                        <div class="absolute inset-0 bg-primary/20 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 z-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-white opacity-0 group-hover:opacity-100 transition duration-300 transform scale-50 group-hover:scale-100"></i>
+                        </div>
+                        <img src="gg/2023/WhatsApp Image 2026-04-20 at 1.22.36 PM.jpeg" alt="2023 Highlights" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                        <div class="absolute inset-0 bg-primary/20 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 z-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-white opacity-0 group-hover:opacity-100 transition duration-300 transform scale-50 group-hover:scale-100"></i>
+                        </div>
+                        <img src="gg/2023/WhatsApp Image 2026-04-20 at 1.22.35 PM.jpeg" alt="2023 Highlights" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                        <div class="absolute inset-0 bg-primary/20 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 z-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-white opacity-0 group-hover:opacity-100 transition duration-300 transform scale-50 group-hover:scale-100"></i>
+                        </div>
+                        <img src="gg/2023/WhatsApp Image 2026-04-20 at 1.22.36 PM (1).jpeg" alt="2023 Highlights" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                        <div class="absolute inset-0 bg-primary/20 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 z-10 flex items-center justify-center pointer-events-none">
+                            <i class="fa-solid fa-magnifying-glass-plus text-3xl text-white opacity-0 group-hover:opacity-100 transition duration-300 transform scale-50 group-hover:scale-100"></i>
+                        </div>
+                        <img src="gg/2023/WhatsApp Image 2026-04-20 at 1.22.35 PM (1).jpeg" alt="2023 Highlights" class="w-full h-auto transform group-hover:scale-105 transition duration-700">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sponsorship Packages Section -->
+    <section id="sponsorship" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="text-4xl font-bold text-dark mb-4">Sponsorship Packages</h2>
+                <div class="w-20 h-1 bg-accent mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600">Elevate your brand presence. Our packages bring the travel industry to you, allowing you to achieve multiple goals in just four days.</p>
+            </div>
+
+            <div id="packages-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:items-end min-h-[400px]">
+                <!-- Dynamic Content from Supabase will be loaded here -->
+                <div class="col-span-full flex justify-center items-center py-20">
+                    <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exhibitor Options Section (Tabs) -->
+    <section id="exhibitor" class="py-20 bg-light">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <h2 class="text-4xl font-bold text-dark mb-4">Participation Options</h2>
+                <div class="w-20 h-1 bg-accent mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600">Choose the exhibition style that perfectly aligns with your brand and budget.</p>
+            </div>
+
+            <!-- Tab Buttons -->
+            <div class="flex justify-center mb-10 reveal">
+                <div class="bg-gray-200 p-1 rounded-xl flex gap-1 w-full max-w-md shadow-inner">
+                    <button class="tab-btn active w-1/2 py-3 px-2 sm:px-6 rounded-lg font-semibold text-sm transition-all duration-300 bg-primary text-white shadow-lg" data-target="tab-shell">
+                        Shell Scheme
+                    </button>
+                    <button class="tab-btn w-1/2 py-3 px-2 sm:px-6 rounded-lg font-semibold text-sm transition-all duration-300 bg-transparent text-gray-600 hover:bg-gray-300" data-target="tab-space">
+                        Space Only
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-gray-100 reveal min-h-[400px]">
+                <!-- Shell Scheme Content -->
+                <div id="tab-shell" class="tab-content active h-full">
+                    <div class="flex flex-col md:flex-row gap-10 items-center h-full">
+                        <div class="md:w-1/2">
+                            <h3 class="text-3xl font-bold text-dark mb-4">A Turnkey Solution</h3>
+                            <p class="text-gray-600 mb-6 leading-relaxed">
+                                The Shell Scheme stand offers a hassle-free experience. Arrive with your marketing materials, and your professional showcase is ready immediately.
+                            </p>
+                            <ul class="space-y-3">
+                                <li class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center"><i class="fa-solid fa-border-all text-primary"></i></div> <span class="text-gray-700 font-medium">Pre-built Walls</span></li>
+                                <li class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center"><i class="fa-solid fa-layer-group text-primary"></i></div> <span class="text-gray-700 font-medium">Premium Carpeting</span></li>
+                                <li class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center"><i class="fa-solid fa-lightbulb text-primary"></i></div> <span class="text-gray-700 font-medium">Lighting setup</span></li>
+                                <li class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center"><i class="fa-solid fa-plug text-primary"></i></div> <span class="text-gray-700 font-medium">Electrical outlets</span></li>
+                                <li class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center"><i class="fa-solid fa-chair text-primary"></i></div> <span class="text-gray-700 font-medium">Basic Furniture (Table & chairs)</span></li>
+                            </ul>
+                        </div>
+                        <div class="md:w-1/2 rounded-2xl h-80 flex items-center justify-center p-2 relative group overflow-hidden">
+                             <div class="absolute inset-0 bg-primary/20 rounded-2xl mix-blend-multiply opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"></div>
+                             <img src="gg/2/1.jpeg" class="rounded-xl shadow-lg h-full w-full object-cover transform group-hover:scale-105 transition duration-500" alt="Shell Scheme Preview">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Space Only Content -->
+                <div id="tab-space" class="tab-content h-full">
+                    <div class="flex flex-col md:flex-row gap-10 items-center h-full">
+                        <div class="md:w-1/2">
+                            <h3 class="text-3xl font-bold text-dark mb-4">Complete Creative Control</h3>
+                            <p class="text-gray-600 mb-6 leading-relaxed">
+                                Offers the ultimate flexibility to design your own immersive brand experience from the ground up. Dream big and build unique interactions.
+                            </p>
+                            <ul class="space-y-4 mb-6">
+                                <li class="flex items-start gap-4">
+                                    <div class="w-10 h-10 shrink-0 rounded-full bg-yellow-50 flex items-center justify-center"><i class="fa-solid fa-pen-ruler text-accent"></i></div> 
+                                    <span class="text-gray-700 font-medium mt-2">Design your own booth by hiring an external contractor under your management.</span>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <div class="w-10 h-10 shrink-0 rounded-full bg-yellow-50 flex items-center justify-center"><i class="fa-solid fa-wand-magic-sparkles text-accent"></i></div> 
+                                    <span class="text-gray-700 font-medium mt-2">Or through our internal exclusive "Smart" team who can build your vision.</span>
+                                </li>
+                                <li class="flex items-center gap-4">
+                                    <div class="w-10 h-10 shrink-0 rounded-full bg-yellow-50 flex items-center justify-center"><i class="fa-solid fa-expand text-accent"></i></div> 
+                                    <span class="text-gray-700 font-medium">Ideal for massive brand activations</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="md:w-1/2 rounded-2xl h-80 flex items-center justify-center p-2 relative group overflow-hidden">
+                             <div class="absolute inset-0 bg-accent/20 rounded-2xl mix-blend-multiply opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"></div>
+                             <img src="gg/2/2.jpeg" class="rounded-xl shadow-lg h-full w-full object-cover transform group-hover:scale-105 transition duration-500" alt="Custom Booth Preview">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Services & Value Props -->
+    <section id="services" class="py-24 bg-primary text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-hero-pattern bg-cover bg-center opacity-10"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Exhibitor Directory -->
+                <div class="reveal">
+                    <div class="w-20 h-20 bg-white/10 border border-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center mb-8 text-accent text-4xl shadow-inner">
+                        <i class="fa-solid fa-address-book"></i>
+                    </div>
+                    <h3 class="text-3xl md:text-4xl font-bold mb-6 tracking-tight">Highlighted Exhibitor Directory</h3>
+                    <p class="text-blue-100 mb-8 leading-relaxed text-lg">
+                        The LTM Exhibitor Directory is one of the most viewed pages on the website, attracting over 130,000 views. Bring your brand to life before the expo! First time exhibitors benefit from highlight listings.
+                    </p>
+                    <ul class="space-y-4 mb-8 text-blue-50 text-lg">
+                        <li class="flex items-center"><i class="fa-solid fa-circle-check text-accent mr-3 text-xl"></i> Showcase products and innovations</li>
+                        <li class="flex items-center"><i class="fa-solid fa-circle-check text-accent mr-3 text-xl"></i> Link your social media profiles</li>
+                        <li class="flex items-center"><i class="fa-solid fa-circle-check text-accent mr-3 text-xl"></i> Upload brochures and white papers</li>
+                    </ul>
+                </div>
+
+                <!-- Visa Assistance -->
+                <div class="reveal lg:pl-12 border-t lg:border-t-0 lg:border-l border-blue-400/30 pt-12 lg:pt-0" style="transition-delay: 0.2s;">
+                    <div class="w-20 h-20 bg-gradient-to-br from-accent to-yellow-600 rounded-2xl flex items-center justify-center mb-8 text-white text-4xl shadow-lg">
+                        <i class="fa-solid fa-passport"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-6">Travel & Logistics Support</h3>
+                    <p class="text-blue-100 mb-8 leading-relaxed text-lg">
+                        We make attending the expo seamless. Our dedicated team helps you get to Libya comfortably and efficiently. 
+                    </p>
+
+                    <div class="bg-white/10 rounded-2xl p-6 backdrop-blur-md border border-white/20 mb-6">
+                        <div class="flex items-center gap-3 text-white font-semibold mb-4 text-center justify-center bg-white/10 py-2 rounded-lg">
+                             <i class="fa-solid fa-bus text-accent"></i> 
+                             <span>Airport & Hotel Transfers Included</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-dark/40 p-4 rounded-xl border border-white/10 hover:border-accent/50 transition">
+                                <div class="text-sm font-medium text-blue-200 uppercase tracking-wide mb-1">Visa Processing</div>
+                                <div class="text-3xl font-bold text-white">$250 <span class="text-sm font-normal text-gray-400">/ person</span></div>
+                            </div>
+                            <div class="bg-dark/40 p-4 rounded-xl border border-white/10 hover:border-accent/50 transition">
+                                <div class="text-sm font-medium text-blue-200 uppercase tracking-wide mb-1">Interpreter</div>
+                                <div class="text-3xl font-bold text-white">$100 <span class="text-sm font-normal text-gray-400">/ day</span></div>
+                            </div>
+                            <div class="bg-dark/40 p-4 rounded-xl border border-white/10 sm:col-span-2 hover:border-accent/50 transition">
+                                <div class="text-sm font-medium text-blue-200 uppercase tracking-wide mb-1">Hotel Booking Assistance Fee</div>
+                                <div class="text-3xl font-bold text-white">$100 <span class="text-sm font-normal text-gray-400">/ booking</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-dark pt-20 pb-8 border-t-[6px] border-accent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16 border-b border-gray-800 pb-16">
+                <!-- Brand -->
+                <div class="col-span-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <img src="gg/WhatsApp%20Image%202026-04-20%20at%2011.47.30%20AM.jpeg" alt="LTM Expo Logo" class="h-14 w-auto object-contain rounded-lg bg-white p-1">
+                        <span class="text-white font-bold text-3xl tracking-tighter">LTM EXPO <span class="text-accent">2026</span></span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8">
+                        Shaping Tomorrow's Travel. <br> Locally Rooted, Globally Connected. <br>Your gateway to North Africa's tourism market.
+                    </p>
+                    <div class="flex space-x-3">
+                        <a href="https://www.facebook.com/tatlibyaexpo" class="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-white transition shadow-sm hover:shadow-primary/50" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.linkedin.com/company/tatlibyaexpo" class="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-white transition shadow-sm hover:shadow-primary/50" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://www.instagram.com/tat_libya_expo" class="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-white transition shadow-sm hover:shadow-primary/50" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Links -->
+                <div>
+                    <h4 class="text-white font-semibold mb-6 uppercase text-sm tracking-widest">Quick Links</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#about" class="hover:text-accent hover:translate-x-1 inline-block transition-transform">About Event</a></li>
+                        <li><a href="#stats" class="hover:text-accent hover:translate-x-1 inline-block transition-transform">Statistics</a></li>
+                        <li><a href="#exhibitor" class="hover:text-accent hover:translate-x-1 inline-block transition-transform">Booth Options</a></li>
+                        <li><a href="#services" class="hover:text-accent hover:translate-x-1 inline-block transition-transform">Exhibit Directory</a></li>
+                    </ul>
+                </div>
+
+                <!-- Sponsorships -->
+                <div>
+                    <h4 class="text-white font-semibold mb-6 uppercase text-sm tracking-widest">Packages</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#sponsorship" class="hover:text-accent hover:translate-x-1 inline-block transition-transform"><span class="w-2 h-2 rounded-full bg-blue-500 inline-block mr-2"></span>Diamond Package</a></li>
+                        <li><a href="#sponsorship" class="hover:text-accent hover:translate-x-1 inline-block transition-transform"><span class="w-2 h-2 rounded-full bg-yellow-500 inline-block mr-2"></span>Golden Package</a></li>
+                        <li><a href="#sponsorship" class="hover:text-accent hover:translate-x-1 inline-block transition-transform"><span class="w-2 h-2 rounded-full bg-gray-400 inline-block mr-2"></span>Silver Package</a></li>
+                        <li><a href="#sponsorship" class="hover:text-accent hover:translate-x-1 inline-block transition-transform"><span class="w-2 h-2 rounded-full bg-amber-700 inline-block mr-2"></span>Bronze Package</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-white font-semibold mb-6 uppercase text-sm tracking-widest">Contact Us</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li class="flex items-start gap-4 group cursor-pointer">
+                            <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center shrink-0 group-hover:bg-accent transition"><i class="fa-solid fa-location-dot text-gray-400 group-hover:text-white"></i></div>
+                            <span class="mt-2 group-hover:text-white transition">Tripoli International Fairground,<br>Tripoli, Libya</span>
+                        </li>
+                        <li class="flex items-center gap-4 group cursor-pointer">
+                            <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center shrink-0 group-hover:bg-accent transition"><i class="fa-solid fa-envelope text-gray-400 group-hover:text-white"></i></div>
+                            <a href="mailto:Info@neoteam.ly" class="group-hover:text-white transition mt-1">Info@neoteam.ly</a>
+                        </li>
+                        <li class="flex items-center gap-4 group cursor-pointer">
+                            <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center shrink-0 group-hover:bg-accent transition"><i class="fa-solid fa-phone text-gray-400 group-hover:text-white"></i></div>
+                            <a href="tel:+218927613503" class="group-hover:text-white transition mt-1">+218 92 761 3503</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+                <p>&copy; 2024-2026 LTM Libya Expo. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Scripts -->
+    <!-- Registration Modal -->
+    <div id="registration-modal" class="fixed inset-0 hidden items-center justify-center p-4">
+        <div id="modal-overlay" class="absolute inset-0"></div>
+        <div id="modal-content" class="relative bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden z-10">
+            <div class="bg-primary text-white p-6 relative">
+                <h3 class="text-2xl font-bold">Package Registration</h3>
+                <p id="selected-package-display" class="text-blue-100 mt-1">Registering for Golden Package</p>
+                <button id="close-modal" class="absolute top-6 right-6 text-white/80 hover:text-white transition">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="registration-form" class="p-8 space-y-4">
+                <input type="hidden" id="package_name_input" name="package_name">
+                
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Full Name</label>
+                    <input type="text" id="full_name" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="Enter your full name">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Company Name</label>
+                    <input type="text" id="company_name" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="Your company name">
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Email Address</label>
+                        <input type="email" id="email" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="name@company.com">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Phone Number</label>
+                        <input type="tel" id="phone" required class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="+218 ...">
+                    </div>
+                </div>
+                
+                <div class="pt-4">
+                    <button type="submit" id="submit-btn" class="w-full py-4 bg-primary text-white font-bold rounded-xl hover:bg-blue-800 transition shadow-lg flex items-center justify-center gap-2">
+                        <span>Submit Registration</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </form>
+            
+            <div id="success-message" class="hidden p-12 text-center space-y-4">
+                <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto text-3xl">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-dark">Registration Successful!</h3>
+                <p class="text-gray-600">Thank you for your interest. Our team will contact you shortly to complete the process.</p>
+                <button id="finish-btn" class="px-8 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-blue-800 transition">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
